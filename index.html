@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be My Valentine 💕</title>
+
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #bfe7ff;
+      font-family: Arial, sans-serif;
+      color: #ff69b4;
+      transition: background 0.2s;
+    }
+
+    .card {
+      background: white;
+      width: 100%;
+      height: 100%;
+      padding: 30px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    h1 {
+      font-size: clamp(26px, 6vw, 34px);
+      margin-bottom: 40px;
+    }
+
+    .area {
+      position: relative;
+      width: 100%;
+      height: 260px;
+    }
+
+    button {
+      position: absolute;
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      touch-action: none;
+      white-space: nowrap; /* IMPORTANT: keeps phrase intact */
+    }
+
+    /* HUGE YES BUTTON */
+    #yesBtn {
+      background: #ff69b4;
+      color: white;
+      font-size: clamp(26px, 7vw, 42px);
+      padding: 30px 70px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      transition: 0.12s;
+      box-shadow: 0 10px 25px rgba(255,105,180,0.5);
+    }
+
+    /* TINY NO BUTTON */
+    #noBtn {
+      background: #eee;
+      color: #777;
+      font-size: 8px;
+      padding: 3px 5px;
+      left: 75%;
+      top: 80%;
+    }
+  </style>
+</head>
+
+<body id="page">
+  <div class="card">
+    <h1>Will you be my Valentine? 💖</h1>
+
+    <div class="area" id="area">
+      <button id="yesBtn" onclick="yesClicked()">YES 💕</button>
+      <button id="noBtn">no</button>
+    </div>
+  </div>
+
+  <script>
+    const page = document.getElementById("page");
+    const area = document.getElementById("area");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    function yesClicked() {
+      alert("YAAAY 💘 I love you so much!");
+    }
+
+    function moveNo() {
+      const rect = area.getBoundingClientRect();
+      const x = Math.random() * (rect.width - 20);
+      const y = Math.random() * (rect.height - 15);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function panicEffect() {
+      page.style.background = "#ff4d4d";
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      setTimeout(() => page.style.background = "#bfe7ff", 300);
+    }
+
+    // NO behavior
+    noBtn.addEventListener("mouseenter", moveNo); // computer
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveNo(); });
+    noBtn.addEventListener("click", () => { panicEffect(); moveNo(); });
+
+    // YES follows mouse (computer)
+    area.addEventListener("mousemove", (e) => {
+      const rect = area.getBoundingClientRect();
+      yesBtn.style.left = e.clientX - rect.left + "px";
+      yesBtn.style.top = e.clientY - rect.top + "px";
+    });
+
+    // YES follows finger (mobile)
+    area.addEventListener("touchmove", (e) => {
+      const rect = area.getBoundingClientRect();
+      const t = e.touches[0];
+      yesBtn.style.left = t.clientX - rect.left + "px";
+      yesBtn.style.top = t.clientY - rect.top + "px";
+    });
+  </script>
+</body>
+</html>
